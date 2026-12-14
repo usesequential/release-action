@@ -97,9 +97,10 @@ With `github-changes: 'true'`, the Action reads the GitHub API with the workflow
 2. **The commits** from the previous release to this one (GitHub lists at most 250).
 3. **The merged pull requests** of these commits, newest first: each one once, at most 50. They go to the release as
    its changes (title, link and number).
-4. **The cases:** `Sequential-Finding: F-12` trailers in the commit messages, and "Fixes F-12" in pull request titles
-   and bodies (also fix, fixed, close, closes, closed, resolve, resolves, resolved; lists such as "Fixes F-3, F-4 and
-   F-5"). At most 50. The API and the agent tools call a case a finding.
+4. **The cases:** `Sequential-Finding: F-12` trailers, each at the start of a line, in the commit messages and in pull
+   request bodies, and "Fixes F-12" in pull request titles and bodies (also fix, fixed, close, closes, closed, resolve,
+   resolves, resolved; lists such as "Fixes F-3, F-4 and F-5"). At most 50. The API and the agent tools call a case a
+   finding.
 
 The job needs the three read permissions above. Without them, GitHub refuses the calls, and the release is recorded
 without changes and without case ids from GitHub.
